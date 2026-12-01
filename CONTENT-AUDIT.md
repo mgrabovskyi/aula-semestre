@@ -40,3 +40,7 @@ Counts: 363 Castellano, 94 Matemáticas, 107 Valencià. Formats: 448 choice, 64 
 ## 27 November addition
 
 Reviewed both new worksheets and adapted 116 tasks (90 training, 26 sentence review). All 680 records pass the answer/option/duplicate/topic checks. New worksheet routes, first-position cards, and 10-question attempts are tested. The written type labels accept optativa/desiderativa and imperativa/exhortativa; homophone blanks supply a word bank. Open dialogue and free composition tasks are adapted rather than judged against one exact sentence. Existing question IDs remain stable. Current total: 479 Castellano, 94 Matemáticas, 107 Valencià; 25 topic sets.
+
+## 1 December addition
+
+Reviewed all three pages of the quarterly mathematics sheet. Added 47 tasks and independently tested the arithmetic and rational answer keys. The two word problems use 13.440 € revenue, 4.500 unsold bottles, 11/15 planted and 4/15 free. Fraction parsing rejects zero denominators and malformed values, permits spacing around /, and distinguishes requested amplification from irreducible answers. The new set is pinned first in Matemáticas. Current total: 727 records.

@@ -35,7 +35,7 @@ Valencian subject questions and explanations are in Valencian. The common naviga
 
 Editorial corrections: the supplied Valencian review sheet contradicts itself about **tx**; the app uses **cot-xe**, following standard syllabic separation. It also does not treat *melons* as requiring an accent: it ends in a consonant cluster (-ns), not in vowel + s. Basic diphthong examples avoid applying Spanish syllabification rules to Valencian. Reference: Acadèmia Valenciana de la Llengua, *Gramàtica valenciana bàsica*, orthographic syllable separation: https://alzira.es/wp-content/uploads/2018/09/4_GVB.pdf .
 
-Current totals: 479 Castellano, 94 Matemáticas, and 107 Valencià questions; 25 individual sets and three subject-specific mixed reviews. No PDFs or source archives are served publicly.
+Current totals: 479 Castellano, 141 Matemáticas, and 107 Valencià questions; 26 individual sets and three subject-specific mixed reviews. No PDFs or source archives are served publicly.
 
 Task diversity adds single-letter spelling, typed integers, typed accented words, syllable separation and click-to-order steps/sentences. Verb blanks explicitly state infinitive and tense; equivalent Valencian simple and periphrastic past forms are accepted. Diacritical-accent blanks identify the base word to avoid penalizing other grammatically possible words. See CONTENT-AUDIT.md for the validation scope.
 
@@ -45,3 +45,7 @@ Task diversity adds single-letter spelling, typed integers, typed accented words
 - `REPASO - LAS ORACIONES.pdf`: 26 adapted tasks in `sentence-review`, covering six intention categories, intruders, sentence identification in a visible passage, written labels and ordering. Optativa/desiderativa and imperativa/exhortativa are accepted as equivalents in written tasks. Free sentence creation is adapted into objective identification/construction tasks.
 
 Both source sets are pinned first in Castellano with a Nuevo badge. Their questions append after the existing 564 records, retaining earlier question IDs. PDFs are reference material and are not published with the app. `latest-content.js` owns the additions and featured metadata.
+
+## Quarterly mathematics review — 1 December 2026
+
+`Ficha_Repaso_Trimestral_Mates.pdf` adds 47 tasks in `math-term`: numeration/decomposition, integer calculations, bases/exponents/products of powers, equivalent/reduced fractions, comparisons, four operations on fractions, and the cooperative/garden word problems. The set is first in Matemáticas. Fraction instructions explicitly ask for an irreducible result or an exact amplification, as appropriate. Independent arithmetic/fraction tests verify the answer keys. Original question IDs are retained. Current total: 727 tasks.

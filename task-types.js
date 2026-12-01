@@ -2,7 +2,7 @@
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function normalizeWritten(value){return String(value).normalize('NFC').trim().toLocaleLowerCase('es').replace(/[’‘]/g,"'").replace(/[‐‑–−]/g,'-').replace(/\s*-\s*/g,'-').replace(/\s+/g,' ')}
 function parseIntegerAnswer(value){const s=String(value).trim().replace(/\u00a0/g,' ');if(!/^-?(?:\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?: \d{3})+)$/.test(s))return null;const n=Number(s.replace(/[. ]/g,''));return Number.isSafeInteger(n)?n:null}
-function gradeAnswer(q,value){if(q.type==='number'){const n=parseIntegerAnswer(value);return n!==null&&n===q.numericAnswer}if(q.type==='text')return [q.answer,...(q.acceptedAnswers||[])].some(a=>normalizeWritten(a)===normalizeWritten(value));return value===q.answer}
+function gradeAnswer(q,value){if(q.fraction)return gradeFraction(q.fraction,value);if(q.type==='number'){const n=parseIntegerAnswer(value);return n!==null&&n===q.numericAnswer}if(q.type==='text')return [q.answer,...(q.acceptedAnswers||[])].some(a=>normalizeWritten(a)===normalizeWritten(value));return value===q.answer}
 // Keep the established question IDs and facts, but vary how children answer.
 bank.forEach(q=>{
  if(q.numericAnswer!==undefined&&q.id%3!==0){q.type='number';q.prompt=q.prompt.replace('¿Qué número representa este nombre?','Escribe con cifras el número.');q.inputHint='Escribe un número entero. Puedes usar puntos o espacios para separar los millares.'}
@@ -34,3 +34,8 @@ const valencianVerbClues={
 };
 bank.filter(q=>q.topic==='val-verbs'&&q.type!=='order').forEach(q=>{const[verb,tense,alternatives]=valencianVerbClues[q.answer];q.prompt=`Completa amb el verb «${verb}» en ${tense}.`;if(q.type==='text')q.acceptedAnswers=alternatives;if(q.answer==='estem')q.word='Ara mateix nosaltres ___ a classe.'});
 bank.filter(q=>q.topic==='diacritics'&&q.type==='text').forEach(q=>{const base=q.answer.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();q.prompt=`Completa con «${base}», añadiendo tilde o separando palabras si hace falta.`});
+
+function fractionGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1}
+function parseFraction(value){const match=String(value).trim().match(/^(-?\d{1,9})(?:\s*\/\s*(\d{1,9}))?$/);if(!match)return null;const n=Number(match[1]),d=Number(match[2]||1);return d>0?{n,d}:null}
+function gradeFraction(expected,value){const actual=parseFraction(value);if(!actual)return false;if(expected.exact)return actual.n===expected.n&&actual.d===expected.d;if(BigInt(actual.n)*BigInt(expected.d)!==BigInt(expected.n)*BigInt(actual.d))return false;return !expected.requireReduced||fractionGcd(actual.n,actual.d)===1}
+function fractionNeedsReduction(q,value){const actual=parseFraction(value);return q.fraction?.requireReduced&&actual&&gradeFraction({...q.fraction,requireReduced:false},value)&&fractionGcd(actual.n,actual.d)>1}

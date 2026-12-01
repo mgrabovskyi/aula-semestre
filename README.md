@@ -1,6 +1,6 @@
 # Aula · Practica a tu ritmo
 
-5th grade exam practice: 680 questions across Castellano (479 questions / 17 sets), Matemáticas (94 / 4 sets), and Valencià (107 / 4 sets). Every set includes shuffled attempts, feedback, scores, error review, and synchronized history. Each available subject also has a 20-question mixed review. English is reserved for future content.
+5th grade exam practice: 727 questions across Castellano (479 questions / 17 sets), Matemáticas (141 / 5 sets), and Valencià (107 / 4 sets). Every set includes shuffled attempts, feedback, scores, error review, and synchronized history. Each available subject also has a 20-question mixed review. English is reserved for future content.
 
 ## Hosting
 
@@ -50,3 +50,5 @@ The public Worker `aula-welcome` serves only the exact route `aula.grabmyapps.co
 All other paths remain on the Access-protected `aula-semestre` Worker, including `/app/`, `/api/profile`, and `/api/results`. Keep the landing route exact, without a wildcard. Access also registers `aula.grabmyapps.com/app` as a public hostname destination on the same application; this allows the logout `returnTo` destination to validate. Logout returns to the public homepage. The separate root domain `grabmyapps.com` is not used or changed.
 
 Task formats include multiple choice, typed words/letters, typed integer answers, and click-to-order sequences. Each attempt includes the available formats for its topic. Written answers normalize Unicode, casing, and incidental spacing; accents remain significant. Integer answers permit ungrouped digits or correctly grouped dots/spaces. User-written text is HTML-escaped in feedback and result review. `task-types.js` defines formats and grading.
+
+The featured quarterly mathematics review covers powers, fraction arithmetic and multi-step problems. Typed fraction answers use a/b; tasks explicitly distinguish irreducible answers from exact amplification. Equivalent but unreduced answers receive a simplification-specific explanation.
